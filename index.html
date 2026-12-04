@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV4K Play</title>
+
+<style>
+/* TV4K Play — estilo pensado para TV (10-foot UI), controle remoto, mouse e teclado */
+:root{
+  --ouro:#f5b21a;
+  --ouro-claro:#ffd76a;
+  --fundo:#0a0f18;
+  --fundo2:#101a28;
+  --texto:#eef2f7;
+  --texto-fraco:#9fb0c6;
+  --borda:#23344a;
+  --raio:18px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--texto);
+  background:
+    radial-gradient(1200px 600px at 20% -10%, #16305a 0%, transparent 60%),
+    radial-gradient(900px 500px at 90% 110%, #1b2a1a 0%, transparent 55%),
+    var(--fundo);
+  overflow-x:hidden;
+}
+
+/* ---------- topo ---------- */
+.topo{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:24px 5vw 12px;
+}
+.marca{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--texto);
+  padding:10px 16px;border-radius:var(--raio);border:3px solid transparent}
+.marca-icone{font-size:34px;color:var(--ouro);text-shadow:0 0 22px rgba(245,178,26,.55)}
+.marca-texto{font-size:32px;font-weight:700;letter-spacing:.5px}
+.marca-texto em{font-style:normal;font-weight:400;color:var(--ouro)}
+.dica{color:var(--texto-fraco);font-size:18px}
+
+/* ---------- tela ---------- */
+.tela{min-height:62vh;padding:8px 5vw 40px}
+.titulo{font-size:44px;margin:12px 0 6px;font-weight:700}
+.sub{color:var(--texto-fraco);font-size:22px;margin:0 0 28px}
+
+/* grade de regiões */
+.grade{
+  display:grid;gap:22px;
+  grid-template-columns:repeat(auto-fill,minmax(360px,1fr));
+}
+.cartao{
+  display:block;text-decoration:none;color:inherit;
+  background:linear-gradient(160deg,var(--fundo2),#0b1420);
+  border:3px solid var(--borda);border-radius:var(--raio);
+  padding:26px 28px;transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease;
+}
+.cartao h3{margin:0 0 8px;font-size:30px}
+.cartao p{margin:0;color:var(--texto-fraco);font-size:19px}
+
+/* lista de canais */
+.lista{display:flex;flex-direction:column;gap:16px}
+.canal{
+  display:flex;align-items:center;gap:22px;text-decoration:none;color:inherit;
+  background:linear-gradient(90deg,var(--fundo2),#0b1420 70%);
+  border:3px solid var(--borda);border-radius:var(--raio);
+  padding:20px 26px;
+}
+.canal .num{
+  width:64px;height:64px;flex:0 0 64px;border-radius:16px;
+  display:grid;place-items:center;font-size:26px;font-weight:700;
+  background:#16243a;color:var(--ouro);
+}
+.canal .nome{font-size:28px;font-weight:600}
+.canal .tipo{font-size:18px;color:var(--texto-fraco)}
+.canal .selo{
+  margin-left:auto;font-size:16px;padding:6px 12px;border-radius:999px;
+  border:2px solid var(--borda);color:var(--texto-fraco)
+}
+.canal .selo.ok{border-color:#2f6b3a;color:#8fe0a2}
+
+/* ---------- foco: o coração da coisa ---------- */
+:focus{outline:none}
+.cartao:focus,.canal:focus,.marca:focus{
+  border-color:var(--ouro);
+  box-shadow:0 0 0 4px rgba(245,178,26,.35),0 18px 44px rgba(0,0,0,.55);
+  transform:scale(1.02);
+  background:linear-gradient(160deg,#13233a,#0d1728);
+}
+.cartao:focus h3,.canal:focus .nome{color:var(--ouro-claro)}
+
+/* ---------- rodapé ---------- */
+.rodape{
+  display:flex;justify-content:space-between;gap:20px;
+  padding:18px 5vw 26px;color:var(--texto-fraco);font-size:16px;
+  border-top:1px solid rgba(255,255,255,.06)
+}
+.rodape-dir{opacity:.75}
+
+/* TV menor / overscan */
+@media (max-width:1200px){
+  .titulo{font-size:36px}
+  .cartao h3{font-size:26px}
+  .canal .nome{font-size:24px}
+}
+
+</style>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="#/" tabindex="0" aria-label="Início">
+      <span class="marca-icone">▶</span>
+      <span class="marca-texto">TV4K <em>Play</em></span>
+    </a>
+    <div class="topo-dir">
+      <span class="dica" id="dica">Use as setas e OK</span>
+    </div>
+  </header>
+
+  <main id="tela" class="tela" tabindex="-1"></main>
+
+  <footer class="rodape">
+    <span id="status">carregando…</span>
+    <span class="rodape-dir">Conteúdo oficial e público · não hospedamos vídeo</span>
+  </footer>
+<script>
+/* ============================================================
+   TV4K Play — catálogo
+   Editar este arquivo é o suficiente para mudar o portal.
+   status: "oficial" = link/URL oficial conferido
+           "verificar" = ainda precisa conferir o link
+   ============================================================ */
+window.CATALOGO = {
+  titulo: "TV4K Play",
+  subtitulo: "TV aberta do Brasil, onde você estiver",
+  atualizado: "2026-12-04",
+  regioes: [
+    {
+      id: "nacional",
+      nome: "Notícias",
+      desc: "Jornalismo 24h e cobertura nacional",
+      canais: [
+        { nome: "CNN Brasil", tipo: "Notícia", status: "oficial", url: "https://www.cnnbrasil.com.br/ao-vivo/" },
+        { nome: "TV Brasil", tipo: "Pública", status: "oficial", url: "https://tvbrasil.ebc.com.br/aovivo" },
+        { nome: "Canal Gov", tipo: "Pública", status: "oficial", url: "https://www.gov.br/canalgov/pt-br" },
+        { nome: "TV Câmara", tipo: "Pública", status: "oficial", url: "https://www.camara.leg.br/tv/" },
+        { nome: "SBT News", tipo: "Notícia", status: "verificar", url: "https://www.youtube.com/results?search_query=SBT+News+ao+vivo" },
+        { nome: "Record News", tipo: "Notícia", status: "verificar", url: "https://www.youtube.com/results?search_query=Record+News+ao+vivo" },
+        { nome: "Jovem Pan News", tipo: "Notícia", status: "verificar", url: "https://www.youtube.com/results?search_query=Jovem+Pan+News+ao+vivo" },
+        { nome: "Band News", tipo: "Notícia", status: "verificar", url: "https://www.youtube.com/results?search_query=Band+News+ao+vivo" },
+        { nome: "Metrópoles", tipo: "Notícia", status: "verificar", url: "https://www.youtube.com/results?search_query=Metr%C3%B3poles+ao+vivo" }
+      ]
+    },
+    {
+      id: "sudeste",
+      nome: "Sudeste",
+      desc: "SP, RJ, MG, ES",
+      canais: [
+        { nome: "SP — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+S%C3%A3o+Paulo+ao+vivo" },
+        { nome: "RJ — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Rio+de+Janeiro+ao+vivo" },
+        { nome: "MG — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Minas+Gerais+ao+vivo" },
+        { nome: "ES — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Esp%C3%ADrito+Santo+ao+vivo" }
+      ]
+    },
+    {
+      id: "sul",
+      nome: "Sul",
+      desc: "PR, SC, RS",
+      canais: [
+        { nome: "PR — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Paran%C3%A1+ao+vivo" },
+        { nome: "SC — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Santa+Catarina+ao+vivo" },
+        { nome: "RS — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Rio+Grande+do+Sul+ao+vivo" }
+      ]
+    },
+    {
+      id: "nordeste",
+      nome: "Nordeste",
+      desc: "BA, PE, CE, e demais estados",
+      canais: [
+        { nome: "BA — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Bahia+ao+vivo" },
+        { nome: "PE — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Pernambuco+ao+vivo" },
+        { nome: "CE — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Cear%C3%A1+ao+vivo" },
+        { nome: "MA — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Maranh%C3%A3o+ao+vivo" }
+      ]
+    },
+    {
+      id: "norte",
+      nome: "Norte",
+      desc: "AM, PA, RO, e demais estados",
+      canais: [
+        { nome: "AM — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Amazonas+ao+vivo" },
+        { nome: "PA — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Par%C3%A1+ao+vivo" },
+        { nome: "RO — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Rond%C3%B4nia+ao+vivo" }
+      ]
+    },
+    {
+      id: "centro-oeste",
+      nome: "Centro-Oeste",
+      desc: "DF, GO, MT, MS",
+      canais: [
+        { nome: "DF — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Bras%C3%ADlia+ao+vivo" },
+        { nome: "GO — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Goi%C3%A1s+ao+vivo" },
+        { nome: "MT — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Mato+Grosso+ao+vivo" },
+        { nome: "MS — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Mato+Grosso+do+Sul+ao+vivo" }
+      ]
+    },
+    {
+      id: "esporte",
+      nome: "Esporte",
+      desc: "Futebol e esporte ao vivo (canais oficiais)",
+      canais: [
+        { nome: "CazéTV", tipo: "Esporte", status: "verificar", url: "https://www.youtube.com/results?search_query=Caz%C3%A9TV+ao+vivo" },
+        { nome: "Band Sports", tipo: "Esporte", status: "verificar", url: "https://www.youtube.com/results?search_query=Band+Sports+ao+vivo" },
+        { nome: "ge / Globo Esporte", tipo: "Esporte", status: "verificar", url: "https://ge.globo.com/" },
+        { nome: "Jovem Pan Esportes", tipo: "Esporte", status: "verificar", url: "https://www.youtube.com/results?search_query=Jovem+Pan+Esportes+ao+vivo" }
+      ]
+    },
+    {
+      id: "filmes",
+      nome: "Filmes",
+      desc: "Só canais oficiais e domínio público",
+      canais: [
+        { nome: "YouTube Filmes (grátis com anúncio)", tipo: "Oficial", status: "oficial", url: "https://www.youtube.com/feed/storefront" },
+        { nome: "Clássicos / domínio público", tipo: "Oficial", status: "verificar", url: "https://www.youtube.com/results?search_query=filme+cl%C3%A1ssico+completo+dom%C3%ADnio+p%C3%BAblico" },
+        { nome: "Cinema brasileiro (Cinemateca)", tipo: "Oficial", status: "verificar", url: "https://www.youtube.com/results?search_query=cinema+brasileiro+completo+cinemateca" }
+      ]
+    },
+    {
+      id: "documentarios",
+      nome: "Documentários",
+      desc: "Canais oficiais e TVs públicas",
+      canais: [
+        { nome: "DW Brasil", tipo: "Documentário", status: "verificar", url: "https://www.youtube.com/results?search_query=DW+Brasil+document%C3%A1rio" },
+        { nome: "Canal Futura", tipo: "Educativo", status: "verificar", url: "https://www.youtube.com/results?search_query=Canal+Futura+ao+vivo" },
+        { nome: "TV Câmara — documentários", tipo: "Pública", status: "verificar", url: "https://www.camara.leg.br/tv/" }
+      ]
+    },
+    {
+      id: "infantil",
+      nome: "Infantil",
+      desc: "Canais oficiais para crianças",
+      canais: [
+        { nome: "TV Rá Tim Bum", tipo: "Infantil", status: "verificar", url: "https://www.youtube.com/results?search_query=TV+R%C3%A1+Tim+Bum+ao+vivo" },
+        { nome: "Canal Futura — infantil", tipo: "Infantil", status: "verificar", url: "https://www.youtube.com/results?search_query=Canal+Futura+infantil" }
+      ]
+    },
+    {
+      id: "musica",
+      nome: "Música",
+      desc: "Shows e canais oficiais",
+      canais: [
+        { nome: "Music Box Brazil", tipo: "Música", status: "verificar", url: "https://www.youtube.com/results?search_query=Music+Box+Brazil+ao+vivo" },
+        { nome: "SESC TV — música", tipo: "Música", status: "verificar", url: "https://www.youtube.com/results?search_query=SESC+TV+m%C3%BAsica" }
+      ]
+    },
+    {
+      id: "religioso",
+      nome: "Religioso",
+      desc: "Canais oficiais",
+      canais: [
+        { nome: "TV Aparecida", tipo: "Religioso", status: "verificar", url: "https://www.youtube.com/results?search_query=TV+Aparecida+ao+vivo" },
+        { nome: "Rede Vida", tipo: "Religioso", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede+Vida+ao+vivo" },
+        { nome: "Canção Nova", tipo: "Religioso", status: "verificar", url: "https://www.youtube.com/results?search_query=Can%C3%A7%C3%A3o+Nova+ao+vivo" }
+      ]
+    }
+  ]
+};
+
+</script>
+<script>
+/* ============================================================
+   TV4K Play — app
+   Navegação por hash, foco controlado (D-pad), mouse e teclado.
+   Roda depois do DOM estar pronto (funciona com script no <head>).
+   ============================================================ */
+(function () {
+  "use strict";
+
+  var tela, statusEl, dados;
+
+  function acharRegiao(id) {
+    for (var i = 0; i < dados.regioes.length; i++) {
+      if (dados.regioes[i].id === id) return dados.regioes[i];
+    }
+    return null;
+  }
+
+  function el(tag, cls, txt) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt != null) n.textContent = txt;
+    return n;
+  }
+
+  function trazerParaVista(node) {
+    if (!node || !node.scrollIntoView) return;
+    node.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+  }
+
+  function focarPrimeiro() {
+    var alvo = tela.querySelector("a.cartao, a.canal");
+    if (alvo) { alvo.focus(); trazerParaVista(alvo); }
+  }
+
+  function telaInicio() {
+    tela.innerHTML = "";
+    tela.appendChild(el("h1", "titulo", dados.titulo || "TV4K Play"));
+    tela.appendChild(el("p", "sub", dados.subtitulo || ""));
+
+    var grade = el("div", "grade");
+    dados.regioes.forEach(function (r) {
+      var a = document.createElement("a");
+      a.className = "cartao";
+      a.href = "#/r/" + r.id;
+      a.appendChild(el("h3", null, r.nome));
+      a.appendChild(el("p", null, r.desc || ""));
+      grade.appendChild(a);
+    });
+    tela.appendChild(grade);
+    document.title = dados.titulo || "TV4K Play";
+  }
+
+  function telaRegiao(id) {
+    var r = acharRegiao(id);
+    tela.innerHTML = "";
+    if (!r) { tela.appendChild(el("h1", "titulo", "Região não encontrada")); return; }
+
+    var voltar = document.createElement("a");
+    voltar.className = "cartao";
+    voltar.href = "#/";
+    voltar.style.marginBottom = "26px";
+    voltar.appendChild(el("h3", null, "‹ Voltar"));
+    voltar.appendChild(el("p", null, "Todas as categorias"));
+    tela.appendChild(voltar);
+
+    tela.appendChild(el("h1", "titulo", r.nome));
+    tela.appendChild(el("p", "sub", r.desc || ""));
+
+    var lista = el("div", "lista");
+    r.canais.forEach(function (c, i) {
+      var a = document.createElement("a");
+      a.className = "canal";
+      a.href = c.url;
+      a.target = "_self";
+
+      a.appendChild(el("span", "num", String(i + 1)));
+      var bloco = el("span", null, "");
+      bloco.appendChild(el("div", "nome", c.nome));
+      bloco.appendChild(el("div", "tipo", c.tipo || ""));
+      a.appendChild(bloco);
+
+      var selo = el("span", "selo" + (c.status === "oficial" ? " ok" : ""),
+        c.status === "oficial" ? "oficial" : "a conferir");
+      a.appendChild(selo);
+
+      lista.appendChild(a);
+    });
+    tela.appendChild(lista);
+    document.title = r.nome + " · " + (dados.titulo || "TV4K Play");
+  }
+
+  function render() {
+    var h = location.hash.replace(/^#\/?/, "");
+    if (h.indexOf("r/") === 0) telaRegiao(h.slice(2));
+    else telaInicio();
+    setTimeout(focarPrimeiro, 30);
+    statusEl.textContent = "atualizado em " + (dados.atualizado || "-");
+  }
+
+  function iniciar() {
+    tela = document.getElementById("tela");
+    statusEl = document.getElementById("status");
+    dados = window.CATALOGO || { regioes: [] };
+    if (!tela) return;
+
+    document.addEventListener("keydown", function (ev) {
+      var k = ev.key;
+      if (k === "Backspace" || k === "Escape") {
+        if (location.hash && location.hash !== "#/") {
+          ev.preventDefault();
+          location.hash = "#/";
+        }
+      }
+    });
+
+    document.addEventListener("focusin", function (ev) { trazerParaVista(ev.target); });
+    window.addEventListener("hashchange", render);
+
+    render();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", iniciar);
+  } else {
+    iniciar();
+  }
+})();
+
+</script>
+</body>
+</html>
