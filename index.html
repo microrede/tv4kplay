@@ -31,10 +31,14 @@ body{
   overflow-x:hidden;
 }
 
-/* ---------- topo ---------- */
+/* ---------- topo (fixo: não some ao rolar) ---------- */
 .topo{
   display:flex;align-items:center;justify-content:space-between;
-  padding:24px 5vw 12px;
+  padding:18px 5vw 14px;
+  position:sticky;top:0;z-index:20;
+  background:linear-gradient(180deg,rgba(10,15,24,.96) 60%,rgba(10,15,24,.72));
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(255,255,255,.05);
 }
 .marca{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--texto);
   padding:10px 16px;border-radius:var(--raio);border:3px solid transparent}
@@ -44,7 +48,7 @@ body{
 .dica{color:var(--texto-fraco);font-size:18px}
 
 /* ---------- tela ---------- */
-.tela{min-height:62vh;padding:8px 5vw 40px}
+.tela{min-height:62vh;padding:8px 5vw 40px;scroll-margin-top:96px}
 .titulo{font-size:44px;margin:12px 0 6px;font-weight:700}
 .sub{color:var(--texto-fraco);font-size:22px;margin:0 0 28px}
 
@@ -64,6 +68,11 @@ body{
 
 /* lista de canais */
 .lista{display:flex;flex-direction:column;gap:16px}
+.uf{
+  font-size:26px;font-weight:700;color:var(--ouro);
+  margin:34px 0 14px;padding-left:14px;
+  border-left:6px solid var(--ouro);letter-spacing:.5px;
+}
 .canal{
   display:flex;align-items:center;gap:22px;text-decoration:none;color:inherit;
   background:linear-gradient(90deg,var(--fundo2),#0b1420 70%);
@@ -90,6 +99,7 @@ body{
   box-shadow:0 0 0 4px rgba(245,178,26,.35),0 18px 44px rgba(0,0,0,.55);
   transform:scale(1.02);
   background:linear-gradient(160deg,#13233a,#0d1728);
+  scroll-margin-top:110px;
 }
 .cartao:focus h3,.canal:focus .nome{color:var(--ouro-claro)}
 
@@ -130,9 +140,9 @@ body{
 <script>
 /* ============================================================
    TV4K Play — catálogo
-   Editar este arquivo é o suficiente para mudar o portal.
-   status: "oficial" = link/URL oficial conferido
-           "verificar" = ainda precisa conferir o link
+   Regionais: 27 estados · Globo (A) + Record (B) + Band
+   Fontes: Wikipédia (listas oficiais de emissoras), 04/12/2026.
+   status: "oficial" = conferido | "verificar" = em curadoria
    ============================================================ */
 window.CATALOGO = {
   titulo: "TV4K Play",
@@ -144,79 +154,484 @@ window.CATALOGO = {
       nome: "Notícias",
       desc: "Jornalismo 24h e cobertura nacional",
       canais: [
-        { nome: "CNN Brasil", tipo: "Notícia", status: "oficial", url: "https://www.cnnbrasil.com.br/ao-vivo/" },
-        { nome: "TV Brasil", tipo: "Pública", status: "oficial", url: "https://tvbrasil.ebc.com.br/aovivo" },
-        { nome: "Canal Gov", tipo: "Pública", status: "oficial", url: "https://www.gov.br/canalgov/pt-br" },
-        { nome: "TV Câmara", tipo: "Pública", status: "oficial", url: "https://www.camara.leg.br/tv/" },
-        { nome: "SBT News", tipo: "Notícia", status: "verificar", url: "https://www.youtube.com/results?search_query=SBT+News+ao+vivo" },
-        { nome: "Record News", tipo: "Notícia", status: "verificar", url: "https://www.youtube.com/results?search_query=Record+News+ao+vivo" },
-        { nome: "Jovem Pan News", tipo: "Notícia", status: "verificar", url: "https://www.youtube.com/results?search_query=Jovem+Pan+News+ao+vivo" },
-        { nome: "Band News", tipo: "Notícia", status: "verificar", url: "https://www.youtube.com/results?search_query=Band+News+ao+vivo" },
-        { nome: "Metrópoles", tipo: "Notícia", status: "verificar", url: "https://www.youtube.com/results?search_query=Metr%C3%B3poles+ao+vivo" }
-      ]
-    },
-    {
-      id: "sudeste",
-      nome: "Sudeste",
-      desc: "SP, RJ, MG, ES",
-      canais: [
-        { nome: "SP — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+S%C3%A3o+Paulo+ao+vivo" },
-        { nome: "RJ — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Rio+de+Janeiro+ao+vivo" },
-        { nome: "MG — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Minas+Gerais+ao+vivo" },
-        { nome: "ES — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Esp%C3%ADrito+Santo+ao+vivo" }
-      ]
-    },
-    {
-      id: "sul",
-      nome: "Sul",
-      desc: "PR, SC, RS",
-      canais: [
-        { nome: "PR — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Paran%C3%A1+ao+vivo" },
-        { nome: "SC — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Santa+Catarina+ao+vivo" },
-        { nome: "RS — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Rio+Grande+do+Sul+ao+vivo" }
-      ]
-    },
-    {
-      id: "nordeste",
-      nome: "Nordeste",
-      desc: "BA, PE, CE, e demais estados",
-      canais: [
-        { nome: "BA — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Bahia+ao+vivo" },
-        { nome: "PE — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Pernambuco+ao+vivo" },
-        { nome: "CE — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Cear%C3%A1+ao+vivo" },
-        { nome: "MA — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Maranh%C3%A3o+ao+vivo" }
+        { nome: "CNN Brasil", tipo: "Notícia", status: "oficial", url: "https://www.youtube.com/channel/UCvdwhh_fDyWccR42-rReZLw" },
+        { nome: "Record News", tipo: "Notícia", status: "oficial", url: "https://www.youtube.com/recordnews" },
+        { nome: "SBT News", tipo: "Notícia", status: "oficial", url: "https://www.youtube.com/@sbtnews" },
+        { nome: "Jovem Pan News", tipo: "Notícia", status: "oficial", url: "https://www.youtube.com/@jovempannews" },
+        { nome: "Band Jornalismo", tipo: "Notícia", status: "oficial", url: "https://www.youtube.com/@bandjornalismo" },
+        { nome: "TV Cultura", tipo: "Educativa", status: "oficial", url: "https://www.youtube.com/@tvcultura" },
+        { nome: "TV Brasil", tipo: "Pública", status: "oficial", url: "https://www.youtube.com/tvbrasil" },
+        { nome: "TV Brasil Internacional", tipo: "Pública", status: "oficial", url: "https://www.youtube.com/@tvbrasilinternacional" }
       ]
     },
     {
       id: "norte",
       nome: "Norte",
-      desc: "AM, PA, RO, e demais estados",
-      canais: [
-        { nome: "AM — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Amazonas+ao+vivo" },
-        { nome: "PA — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Par%C3%A1+ao+vivo" },
-        { nome: "RO — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Rond%C3%B4nia+ao+vivo" }
+      desc: "7 estados · 86 emissoras",
+      estados: [
+        {
+          uf: "AC", nome: "Acre",
+          canais: [
+            { nome: "Rede Amazônica Rio Branco", tipo: "Rio Branco · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Amaz%C3%B4nica%20Rio%20Branco%20ao%20vivo" },
+            { nome: "Rede Amazônica Cruzeiro do Sul", tipo: "Cruzeiro do Sul · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Amaz%C3%B4nica%20Cruzeiro%20do%20Sul%20ao%20vivo" },
+            { nome: "TV Gazeta", tipo: "Rio Branco · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Gazeta%20ao%20vivo" },
+            { nome: "TV Integração", tipo: "Cruzeiro do Sul · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Integra%C3%A7%C3%A3o%20ao%20vivo" }
+          ]
+        },
+        {
+          uf: "AP", nome: "Amapá",
+          canais: [
+            { nome: "Rede Amazônica Macapá", tipo: "Macapá · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Amaz%C3%B4nica%20Macap%C3%A1%20ao%20vivo" },
+            { nome: "TV Equinócio Comunicações Ltda.", tipo: "TV Equinócio · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Equin%C3%B3cio%20Comunica%C3%A7%C3%B5es%20Ltda.%20ao%20vivo" },
+            { nome: "NC TV Amapá", tipo: "Macapá · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=NC%20TV%20Amap%C3%A1%20ao%20vivo" },
+            { nome: "TV Verdade Jari", tipo: "Laranjal do Jari · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Verdade%20Jari%20ao%20vivo" }
+          ]
+        },
+        {
+          uf: "AM", nome: "Amazonas",
+          canais: [
+            { nome: "Rede Amazônica Manaus", tipo: "Manaus · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Amaz%C3%B4nica%20Manaus%20ao%20vivo" },
+            { nome: "Rede Amazônica Parintins", tipo: "Parintins · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Amaz%C3%B4nica%20Parintins%20ao%20vivo" },
+            { nome: "Rede Amazônica Itacoatiara", tipo: "Itacoatiara · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Amaz%C3%B4nica%20Itacoatiara%20ao%20vivo" },
+            { nome: "Rede Amazônica Humaitá", tipo: "Humaitá · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Amaz%C3%B4nica%20Humait%C3%A1%20ao%20vivo" },
+            { nome: "Rede Amazônica Manacapuru", tipo: "Manacapuru · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Amaz%C3%B4nica%20Manacapuru%20ao%20vivo" },
+            { nome: "Rede Amazônica Coari", tipo: "Coari · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Amaz%C3%B4nica%20Coari%20ao%20vivo" },
+            { nome: "Record Manaus", tipo: "Manaus · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=Record%20Manaus%20ao%20vivo" },
+            { nome: "Band Amazonas", tipo: "Manaus · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=Band%20Amazonas%20ao%20vivo" }
+          ]
+        },
+        {
+          uf: "PA", nome: "Pará",
+          canais: [
+            { nome: "TV Liberal Belém", tipo: "Belém · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Liberal%20Bel%C3%A9m%20ao%20vivo" },
+            { nome: "TV Liberal Altamira", tipo: "Altamira · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Liberal%20Altamira%20ao%20vivo" },
+            { nome: "TV Liberal Castanhal", tipo: "Castanhal · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Liberal%20Castanhal%20ao%20vivo" },
+            { nome: "TV Liberal Marabá", tipo: "Marabá · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Liberal%20Marab%C3%A1%20ao%20vivo" },
+            { nome: "TV Liberal Paragominas", tipo: "Paragominas · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Liberal%20Paragominas%20ao%20vivo" },
+            { nome: "TV Liberal Parauapebas", tipo: "Parauapebas · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Liberal%20Parauapebas%20ao%20vivo" },
+            { nome: "TV Liberal Redenção", tipo: "Redenção · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Liberal%20Reden%C3%A7%C3%A3o%20ao%20vivo" },
+            { nome: "TV Tapajós", tipo: "Santarém · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Tapaj%C3%B3s%20ao%20vivo" },
+            { nome: "Record Belém", tipo: "Belém · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=Record%20Bel%C3%A9m%20ao%20vivo" },
+            { nome: "TV Guarany", tipo: "Santarém · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Guarany%20ao%20vivo" },
+            { nome: "TV Miriti", tipo: "Abaetetuba · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Miriti%20ao%20vivo" },
+            { nome: "TV Tocantins", tipo: "Tucuruí · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Tocantins%20ao%20vivo" },
+            { nome: "TV Cametá", tipo: "Cametá · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Camet%C3%A1%20ao%20vivo" },
+            { nome: "MVTV", tipo: "Paragominas · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=MVTV%20ao%20vivo" },
+            { nome: "TV Mirante", tipo: "Altamira · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Mirante%20ao%20vivo" },
+            { nome: "TV Vitória", tipo: "Vitória do Xingu · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Vit%C3%B3ria%20ao%20vivo" },
+            { nome: "TV Itaituba", tipo: "Itaituba · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Itaituba%20ao%20vivo" },
+            { nome: "TV Bragança", tipo: "Bragança · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Bragan%C3%A7a%20ao%20vivo" },
+            { nome: "Marajó TV", tipo: "Breves · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=Maraj%C3%B3%20TV%20ao%20vivo" },
+            { nome: "TV Adonai", tipo: "Redenção · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Adonai%20ao%20vivo" },
+            { nome: "Canaã TV", tipo: "Canaã dos Carajás · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=Cana%C3%A3%20TV%20ao%20vivo" },
+            { nome: "BMTV", tipo: "Tailândia · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=BMTV%20ao%20vivo" },
+            { nome: "TV Capanema", tipo: "Capanema · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Capanema%20ao%20vivo" },
+            { nome: "Atalaia TV", tipo: "Oriximiná · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=Atalaia%20TV%20ao%20vivo" },
+            { nome: "TV Guajarina", tipo: "São Domingos do Araguaia · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Guajarina%20ao%20vivo" },
+            { nome: "RBA TV", tipo: "Belém · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=RBA%20TV%20ao%20vivo" },
+            { nome: "RBA TV Santarém", tipo: "Santarém · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=RBA%20TV%20Santar%C3%A9m%20ao%20vivo" },
+            { nome: "RBA TV Parauapebas", tipo: "Parauapebas · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=RBA%20TV%20Parauapebas%20ao%20vivo" },
+            { nome: "RBA TV Marabá", tipo: "Marabá · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=RBA%20TV%20Marab%C3%A1%20ao%20vivo" },
+            { nome: "RBA TV Breves", tipo: "Breves · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=RBA%20TV%20Breves%20ao%20vivo" },
+            { nome: "RBA TV Paragominas", tipo: "Paragominas · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=RBA%20TV%20Paragominas%20ao%20vivo" },
+            { nome: "RBA TV Tucumã", tipo: "Tucumã · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=RBA%20TV%20Tucum%C3%A3%20ao%20vivo" },
+            { nome: "RBA TV Castanhal", tipo: "Castanhal · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=RBA%20TV%20Castanhal%20ao%20vivo" },
+            { nome: "TV Tocantina", tipo: "Cametá · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Tocantina%20ao%20vivo" },
+            { nome: "TV Cidade", tipo: "Altamira · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Cidade%20ao%20vivo" },
+            { nome: "TV Eldorado", tipo: "Itaituba · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Eldorado%20ao%20vivo" },
+            { nome: "RBA TV Bragança", tipo: "Bragança · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=RBA%20TV%20Bragan%C3%A7a%20ao%20vivo" },
+            { nome: "Band Redenção", tipo: "Redenção · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=Band%20Reden%C3%A7%C3%A3o%20ao%20vivo" },
+            { nome: "TV Amazônia", tipo: "Capanema · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Amaz%C3%B4nia%20ao%20vivo" },
+            { nome: "TV Ponta Negra", tipo: "Alenquer · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Ponta%20Negra%20ao%20vivo" },
+            { nome: "TV Caxiuanã", tipo: "Portel · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Caxiuan%C3%A3%20ao%20vivo" },
+            { nome: "TV Rio Norte", tipo: "Conceição do Araguaia · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Rio%20Norte%20ao%20vivo" },
+            { nome: "TV Vale do Uruará", tipo: "Uruará · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Vale%20do%20Uruar%C3%A1%20ao%20vivo" },
+            { nome: "TV Floresta", tipo: "Jacundá · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Floresta%20ao%20vivo" }
+          ]
+        },
+        {
+          uf: "RO", nome: "Rondônia",
+          canais: [
+            { nome: "Rede Amazônica Porto Velho", tipo: "Porto Velho · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Amaz%C3%B4nica%20Porto%20Velho%20ao%20vivo" },
+            { nome: "Rede Amazônica Ariquemes", tipo: "Ariquemes · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Amaz%C3%B4nica%20Ariquemes%20ao%20vivo" },
+            { nome: "Rede Amazônica Cacoal", tipo: "Cacoal · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Amaz%C3%B4nica%20Cacoal%20ao%20vivo" },
+            { nome: "Rede Amazônica Ji-Paraná", tipo: "Ji-Paraná · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Amaz%C3%B4nica%20Ji-Paran%C3%A1%20ao%20vivo" },
+            { nome: "Rede Amazônica Vilhena", tipo: "Vilhena · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Amaz%C3%B4nica%20Vilhena%20ao%20vivo" },
+            { nome: "SIC TV", tipo: "Porto Velho / Pimenta Bueno · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=SIC%20TV%20ao%20vivo" },
+            { nome: "SIC TV Ji-Paraná", tipo: "Ji-Paraná · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=SIC%20TV%20Ji-Paran%C3%A1%20ao%20vivo" },
+            { nome: "SIC TV Vilhena", tipo: "Vilhena · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=SIC%20TV%20Vilhena%20ao%20vivo" },
+            { nome: "SIC TV Cacoal", tipo: "Cacoal · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=SIC%20TV%20Cacoal%20ao%20vivo" },
+            { nome: "SIC TV Rolim", tipo: "Rolim de Moura · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=SIC%20TV%20Rolim%20ao%20vivo" },
+            { nome: "SIC TV Jaru", tipo: "Jaru · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=SIC%20TV%20Jaru%20ao%20vivo" },
+            { nome: "Rondovisão", tipo: "Cacoal / Porto Velho · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=Rondovis%C3%A3o%20ao%20vivo" },
+            { nome: "TV Regional", tipo: "Presidente Médici · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Regional%20ao%20vivo" }
+          ]
+        },
+        {
+          uf: "RR", nome: "Roraima",
+          canais: [
+            { nome: "Rede Amazônica Boa Vista", tipo: "Boa Vista · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Amaz%C3%B4nica%20Boa%20Vista%20ao%20vivo" },
+            { nome: "Rede Amazônica Rorainópolis", tipo: "Rorainópolis · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Amaz%C3%B4nica%20Rorain%C3%B3polis%20ao%20vivo" },
+            { nome: "TV Imperial", tipo: "Boa Vista · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Imperial%20ao%20vivo" },
+            { nome: "NC TV Roraima", tipo: "Boa Vista · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=NC%20TV%20Roraima%20ao%20vivo" }
+          ]
+        },
+        {
+          uf: "TO", nome: "Tocantins",
+          canais: [
+            { nome: "Rede Centro América de Comunicação", tipo: "TV Anhanguera Palmas · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Centro%20Am%C3%A9rica%20de%20Comunica%C3%A7%C3%A3o%20ao%20vivo" },
+            { nome: "TV Anhanguera Araguaína", tipo: "Araguaína · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Anhanguera%20Aragua%C3%ADna%20ao%20vivo" },
+            { nome: "TV Anhanguera Gurupi", tipo: "Gurupi · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Anhanguera%20Gurupi%20ao%20vivo" },
+            { nome: "TV Jovem", tipo: "Palmas · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Jovem%20ao%20vivo" },
+            { nome: "TV Jovem Araguaína", tipo: "Araguaína · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Jovem%20Aragua%C3%ADna%20ao%20vivo" },
+            { nome: "TV Jovem Gurupi", tipo: "Gurupi · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Jovem%20Gurupi%20ao%20vivo" },
+            { nome: "Band Tocantins", tipo: "Palmas · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=Band%20Tocantins%20ao%20vivo" },
+            { nome: "TV Amazônia", tipo: "Araguaína · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Amaz%C3%B4nia%20ao%20vivo" },
+            { nome: "Sil TV", tipo: "Gurupi · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=Sil%20TV%20ao%20vivo" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "nordeste",
+      nome: "Nordeste",
+      desc: "9 estados · 64 emissoras",
+      estados: [
+        {
+          uf: "AL", nome: "Alagoas",
+          canais: [
+            { nome: "TV Asa Branca Alagoas", tipo: "Maceió · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Asa%20Branca%20Alagoas%20ao%20vivo" },
+            { nome: "TV Pajuçara", tipo: "Maceió · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Paju%C3%A7ara%20ao%20vivo" }
+          ]
+        },
+        {
+          uf: "BA", nome: "Bahia",
+          canais: [
+            { nome: "Rede Bahia", tipo: "TV Bahia · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Bahia%20ao%20vivo" },
+            { nome: "TV Sudoeste", tipo: "Vitória da Conquista · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Sudoeste%20ao%20vivo" },
+            { nome: "TV São Francisco", tipo: "Juazeiro · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20S%C3%A3o%20Francisco%20ao%20vivo" },
+            { nome: "TV Oeste", tipo: "Barreiras · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Oeste%20ao%20vivo" },
+            { nome: "TV Santa Cruz", tipo: "Itabuna · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Santa%20Cruz%20ao%20vivo" },
+            { nome: "Rede Bahia   Grupo Modesto Cerqueira", tipo: "TV Subaé · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Bahia%20%20%20Grupo%20Modesto%20Cerqueira%20ao%20vivo" },
+            { nome: "Record Bahia", tipo: "Salvador · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=Record%20Bahia%20ao%20vivo" },
+            { nome: "Record Bahia Itabuna", tipo: "Itabuna · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=Record%20Bahia%20Itabuna%20ao%20vivo" },
+            { nome: "Band Bahia", tipo: "Salvador · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=Band%20Bahia%20ao%20vivo" }
+          ]
+        },
+        {
+          uf: "CE", nome: "Ceará",
+          canais: [
+            { nome: "TV Verdes Mares", tipo: "Fortaleza · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Verdes%20Mares%20ao%20vivo" },
+            { nome: "TV Verdes Mares Cariri", tipo: "Juazeiro do Norte · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Verdes%20Mares%20Cariri%20ao%20vivo" },
+            { nome: "TV Cidade", tipo: "Fortaleza · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Cidade%20ao%20vivo" },
+            { nome: "Band Ceará", tipo: "Sobral / Fortaleza · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=Band%20Cear%C3%A1%20ao%20vivo" }
+          ]
+        },
+        {
+          uf: "MA", nome: "Maranhão",
+          canais: [
+            { nome: "TV Mirante São Luís", tipo: "São Luís · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Mirante%20S%C3%A3o%20Lu%C3%ADs%20ao%20vivo" },
+            { nome: "TV Mirante Imperatriz", tipo: "Imperatriz · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Mirante%20Imperatriz%20ao%20vivo" },
+            { nome: "TV Mirante Cocais", tipo: "Caxias / Codó · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Mirante%20Cocais%20ao%20vivo" },
+            { nome: "TV Mirante Balsas", tipo: "Balsas · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Mirante%20Balsas%20ao%20vivo" },
+            { nome: "TV Cidade", tipo: "São Luís · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Cidade%20ao%20vivo" },
+            { nome: "TV Nativa", tipo: "Imperatriz · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Nativa%20ao%20vivo" },
+            { nome: "TV Tropical", tipo: "Açailândia · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Tropical%20ao%20vivo" },
+            { nome: "TV Capital", tipo: "Balsas · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Capital%20ao%20vivo" },
+            { nome: "TV Remanso", tipo: "Santa Inês · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Remanso%20ao%20vivo" },
+            { nome: "TV Pericumã", tipo: "Pinheiro · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Pericum%C3%A3%20ao%20vivo" },
+            { nome: "TVC Barra do Corda", tipo: "Barra do Corda · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TVC%20Barra%20do%20Corda%20ao%20vivo" },
+            { nome: "TV Leal", tipo: "Chapadinha · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Leal%20ao%20vivo" },
+            { nome: "TV Novo Tempo", tipo: "Santa Luzia · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Novo%20Tempo%20ao%20vivo" },
+            { nome: "TV Maracu", tipo: "Viana · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Maracu%20ao%20vivo" },
+            { nome: "TV Verdes Lagos", tipo: "Lago da Pedra · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Verdes%20Lagos%20ao%20vivo" },
+            { nome: "TV Nova", tipo: "Vargem Grande · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Nova%20ao%20vivo" },
+            { nome: "TV Rio Turiaçu", tipo: "Santa Helena · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Rio%20Turia%C3%A7u%20ao%20vivo" },
+            { nome: "TV Consolação", tipo: "Colinas · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Consola%C3%A7%C3%A3o%20ao%20vivo" },
+            { nome: "VTV", tipo: "Santa Rita · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=VTV%20ao%20vivo" },
+            { nome: "TV Jaguarema", tipo: "Vitorino Freire · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Jaguarema%20ao%20vivo" },
+            { nome: "TV Peritoró", tipo: "Peritoró · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Peritor%C3%B3%20ao%20vivo" },
+            { nome: "Band Maranhão", tipo: "São Luís · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=Band%20Maranh%C3%A3o%20ao%20vivo" },
+            { nome: "Band Leste", tipo: "Caxias · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=Band%20Leste%20ao%20vivo" },
+            { nome: "TV Cerrado", tipo: "Balsas · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Cerrado%20ao%20vivo" },
+            { nome: "TV Palmeira do Norte", tipo: "Codó · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Palmeira%20do%20Norte%20ao%20vivo" },
+            { nome: "TV Pinheiro", tipo: "Pinheiro · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Pinheiro%20ao%20vivo" },
+            { nome: "TV Verdes Lagos", tipo: "Lago Verde · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Verdes%20Lagos%20ao%20vivo" },
+            { nome: "TV Líder", tipo: "Vargem Grande · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20L%C3%ADder%20ao%20vivo" },
+            { nome: "TV Nova Era", tipo: "Colinas · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Nova%20Era%20ao%20vivo" },
+            { nome: "TV São Mateus", tipo: "São Mateus do Maranhão · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20S%C3%A3o%20Mateus%20ao%20vivo" }
+          ]
+        },
+        {
+          uf: "PB", nome: "Paraíba",
+          canais: [
+            { nome: "Rede Paraíba de Comunicação (Grupo São Braz)", tipo: "TV Cabo Branco · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Para%C3%ADba%20de%20Comunica%C3%A7%C3%A3o%20%28Grupo%20S%C3%A3o%20Braz%29%20ao%20vivo" },
+            { nome: "TV Paraíba", tipo: "Campina Grande · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Para%C3%ADba%20ao%20vivo" },
+            { nome: "TV Correio", tipo: "João Pessoa · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Correio%20ao%20vivo" },
+            { nome: "TV Arapuan", tipo: "João Pessoa · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Arapuan%20ao%20vivo" }
+          ]
+        },
+        {
+          uf: "PE", nome: "Pernambuco",
+          canais: [
+            { nome: "TV Globo Pernambuco", tipo: "Recife · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Globo%20Pernambuco%20ao%20vivo" },
+            { nome: "TV Asa Branca", tipo: "Caruaru · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Asa%20Branca%20ao%20vivo" },
+            { nome: "TV Grande Rio", tipo: "Petrolina · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Grande%20Rio%20ao%20vivo" },
+            { nome: "TV Guararapes", tipo: "Recife · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Guararapes%20ao%20vivo" },
+            { nome: "TV Tribuna", tipo: "Olinda / Recife · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Tribuna%20ao%20vivo" }
+          ]
+        },
+        {
+          uf: "PI", nome: "Piauí",
+          canais: [
+            { nome: "TV Clube", tipo: "Teresina · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Clube%20ao%20vivo" },
+            { nome: "TV Alvorada", tipo: "Floriano · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Alvorada%20ao%20vivo" },
+            { nome: "TV Antena 10", tipo: "Teresina · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Antena%2010%20ao%20vivo" },
+            { nome: "Band Piauí", tipo: "Parnaíba / Teresina · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=Band%20Piau%C3%AD%20ao%20vivo" }
+          ]
+        },
+        {
+          uf: "RN", nome: "Rio Grande do Norte",
+          canais: [
+            { nome: "InterTV Cabugi", tipo: "Natal · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=InterTV%20Cabugi%20ao%20vivo" },
+            { nome: "InterTV Costa Branca", tipo: "Mossoró · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=InterTV%20Costa%20Branca%20ao%20vivo" },
+            { nome: "Rede Tropical de Comunicação", tipo: "TV Tropical · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Tropical%20de%20Comunica%C3%A7%C3%A3o%20ao%20vivo" },
+            { nome: "Band RN", tipo: "Natal · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=Band%20RN%20ao%20vivo" }
+          ]
+        },
+        {
+          uf: "SE", nome: "Sergipe",
+          canais: [
+            { nome: "TV Sergipe", tipo: "Aracaju · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Sergipe%20ao%20vivo" },
+            { nome: "TV Atalaia", tipo: "Aracaju · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Atalaia%20ao%20vivo" }
+          ]
+        }
       ]
     },
     {
       id: "centro-oeste",
       nome: "Centro-Oeste",
-      desc: "DF, GO, MT, MS",
-      canais: [
-        { nome: "DF — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Bras%C3%ADlia+ao+vivo" },
-        { nome: "GO — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Goi%C3%A1s+ao+vivo" },
-        { nome: "MT — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Mato+Grosso+ao+vivo" },
-        { nome: "MS — afiliadas", tipo: "Regional", status: "verificar", url: "https://www.youtube.com/results?search_query=afiliada+Globo+SBT+Record+Mato+Grosso+do+Sul+ao+vivo" }
+      desc: "4 estados · 48 emissoras",
+      estados: [
+        {
+          uf: "DF", nome: "Distrito Federal",
+          canais: [
+            { nome: "TV Globo DF", tipo: "Brasília · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Globo%20DF%20ao%20vivo" },
+            { nome: "Record Brasília", tipo: "Brasília · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=Record%20Bras%C3%ADlia%20ao%20vivo" },
+            { nome: "Band Brasília", tipo: "Brasília · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=Band%20Bras%C3%ADlia%20ao%20vivo" }
+          ]
+        },
+        {
+          uf: "GO", nome: "Goiás",
+          canais: [
+            { nome: "Rede Centro América de Comunicação", tipo: "TV Anhanguera Goiânia · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Centro%20Am%C3%A9rica%20de%20Comunica%C3%A7%C3%A3o%20ao%20vivo" },
+            { nome: "TV Anhanguera Anápolis", tipo: "Anápolis · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Anhanguera%20An%C3%A1polis%20ao%20vivo" },
+            { nome: "TV Anhanguera Rio Verde", tipo: "Rio Verde · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Anhanguera%20Rio%20Verde%20ao%20vivo" },
+            { nome: "TV Anhanguera Catalão", tipo: "Catalão · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Anhanguera%20Catal%C3%A3o%20ao%20vivo" },
+            { nome: "TV Anhanguera Luziânia", tipo: "Luziânia · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Anhanguera%20Luzi%C3%A2nia%20ao%20vivo" },
+            { nome: "TV Anhanguera Itumbiara", tipo: "Itumbiara · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Anhanguera%20Itumbiara%20ao%20vivo" },
+            { nome: "TV Anhanguera Porangatu", tipo: "Porangatu · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Anhanguera%20Porangatu%20ao%20vivo" },
+            { nome: "TV Anhanguera Jataí", tipo: "Jataí · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Anhanguera%20Jata%C3%AD%20ao%20vivo" },
+            { nome: "Record Goiás", tipo: "Goiânia · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=Record%20Goi%C3%A1s%20ao%20vivo" },
+            { nome: "TV Sucesso", tipo: "Goiânia / Jataí · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Sucesso%20ao%20vivo" },
+            { nome: "TV Sucesso Rio Verde", tipo: "Rio Verde · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Sucesso%20Rio%20Verde%20ao%20vivo" }
+          ]
+        },
+        {
+          uf: "MT", nome: "Mato Grosso",
+          canais: [
+            { nome: "Rede Centro América de Comunicação", tipo: "TV Centro América · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Centro%20Am%C3%A9rica%20de%20Comunica%C3%A7%C3%A3o%20ao%20vivo" },
+            { nome: "TV Centro América Sul", tipo: "Rondonópolis · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Centro%20Am%C3%A9rica%20Sul%20ao%20vivo" },
+            { nome: "TV Centro América Norte", tipo: "Sinop · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Centro%20Am%C3%A9rica%20Norte%20ao%20vivo" },
+            { nome: "TV Centro América Tangará da Serra", tipo: "Tangará da Serra · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Centro%20Am%C3%A9rica%20Tangar%C3%A1%20da%20Serra%20ao%20vivo" },
+            { nome: "TV Vila Real", tipo: "Cuiabá · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Vila%20Real%20ao%20vivo" },
+            { nome: "TV Buritis", tipo: "Tapurah · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Buritis%20ao%20vivo" },
+            { nome: "TV Cidade", tipo: "Rondonópolis · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Cidade%20ao%20vivo" },
+            { nome: "TV Vale", tipo: "Tangará da Serra · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Vale%20ao%20vivo" },
+            { nome: "TV Primavera", tipo: "Primavera do Leste · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Primavera%20ao%20vivo" },
+            { nome: "Rede Sorriso de Comunicação", tipo: "TV Sorriso · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Sorriso%20de%20Comunica%C3%A7%C3%A3o%20ao%20vivo" },
+            { nome: "TV Conquista", tipo: "Lucas do Rio Verde · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Conquista%20ao%20vivo" },
+            { nome: "TV Nativa", tipo: "Alta Floresta · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Nativa%20ao%20vivo" },
+            { nome: "TV Guaporeí Ltda.", tipo: "TV Guaporeí · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Guapore%C3%AD%20Ltda.%20ao%20vivo" },
+            { nome: "TV Amplitude", tipo: "Juína · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Amplitude%20ao%20vivo" },
+            { nome: "TV Miragem", tipo: "Peixoto de Azevedo · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Miragem%20ao%20vivo" },
+            { nome: "TV Água Boa", tipo: "Barra do Bugres · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20%C3%81gua%20Boa%20ao%20vivo" },
+            { nome: "TV Nova Visão", tipo: "Colíder · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Nova%20Vis%C3%A3o%20ao%20vivo" },
+            { nome: "TV Querência", tipo: "Querência · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Quer%C3%AAncia%20ao%20vivo" },
+            { nome: "TV Cidade Interativa", tipo: "Canarana · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Cidade%20Interativa%20ao%20vivo" },
+            { nome: "TV Cidade Água Boa Ltda.", tipo: "TV Cidade · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Cidade%20%C3%81gua%20Boa%20Ltda.%20ao%20vivo" },
+            { nome: "TV Ideal", tipo: "Diamantino · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Ideal%20ao%20vivo" },
+            { nome: "TV Araguaia", tipo: "Alto Araguaia · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Araguaia%20ao%20vivo" },
+            { nome: "TV Itiquira", tipo: "Itiquira · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Itiquira%20ao%20vivo" },
+            { nome: "PBC TV", tipo: "Marcelândia · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=PBC%20TV%20ao%20vivo" },
+            { nome: "TV Porto", tipo: "Porto dos Gaúchos · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Porto%20ao%20vivo" },
+            { nome: "Band Mato Grosso", tipo: "Cuiabá · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=Band%20Mato%20Grosso%20ao%20vivo" },
+            { nome: "Band Juína", tipo: "Juína · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=Band%20Ju%C3%ADna%20ao%20vivo" },
+            { nome: "TV Vitória Régia Ltda.", tipo: "TV Vitória Régia · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Vit%C3%B3ria%20R%C3%A9gia%20Ltda.%20ao%20vivo" },
+            { nome: "TV Mutum", tipo: "Nova Mutum · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Mutum%20ao%20vivo" }
+          ]
+        },
+        {
+          uf: "MS", nome: "Mato Grosso do Sul",
+          canais: [
+            { nome: "Rede Centro América de Comunicação", tipo: "TV Morena · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Centro%20Am%C3%A9rica%20de%20Comunica%C3%A7%C3%A3o%20ao%20vivo" },
+            { nome: "TV Morena Corumbá", tipo: "Corumbá · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Morena%20Corumb%C3%A1%20ao%20vivo" },
+            { nome: "TV Morena Ponta Porã", tipo: "Ponta Porã · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Morena%20Ponta%20Por%C3%A3%20ao%20vivo" },
+            { nome: "Rede MS", tipo: "TV MS · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20MS%20ao%20vivo" },
+            { nome: "TV Guanandi", tipo: "Campo Grande · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Guanandi%20ao%20vivo" }
+          ]
+        }
       ]
     },
     {
-      id: "esporte",
-      nome: "Esporte",
-      desc: "Futebol e esporte ao vivo (canais oficiais)",
+      id: "sudeste",
+      nome: "Sudeste",
+      desc: "4 estados · 48 emissoras",
+      estados: [
+        {
+          uf: "ES", nome: "Espírito Santo",
+          canais: [
+            { nome: "Rede Gazeta de Comunicações", tipo: "TV Gazeta Vitória · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Gazeta%20de%20Comunica%C3%A7%C3%B5es%20ao%20vivo" },
+            { nome: "TV Gazeta Norte", tipo: "Linhares · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Gazeta%20Norte%20ao%20vivo" },
+            { nome: "TV Gazeta Sul", tipo: "Cachoeiro de Itapemirim · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Gazeta%20Sul%20ao%20vivo" },
+            { nome: "TV Gazeta Noroeste", tipo: "Colatina · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Gazeta%20Noroeste%20ao%20vivo" },
+            { nome: "Rede Vitória de Comunicação", tipo: "TV Vitória · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Vit%C3%B3ria%20de%20Comunica%C3%A7%C3%A3o%20ao%20vivo" },
+            { nome: "TV Tribuna", tipo: "Vitória · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Tribuna%20ao%20vivo" }
+          ]
+        },
+        {
+          uf: "MG", nome: "Minas Gerais",
+          canais: [
+            { nome: "TV Globo Minas", tipo: "Belo Horizonte · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Globo%20Minas%20ao%20vivo" },
+            { nome: "Rede Integração", tipo: "TV Integração Uberlândia · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Integra%C3%A7%C3%A3o%20ao%20vivo" },
+            { nome: "TV Integração Juiz de Fora", tipo: "Juiz de Fora · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Integra%C3%A7%C3%A3o%20Juiz%20de%20Fora%20ao%20vivo" },
+            { nome: "TV Integração Ituiutaba", tipo: "Ituiutaba · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Integra%C3%A7%C3%A3o%20Ituiutaba%20ao%20vivo" },
+            { nome: "TV Integração Araxá", tipo: "Divinópolis / Araxá · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Integra%C3%A7%C3%A3o%20Arax%C3%A1%20ao%20vivo" },
+            { nome: "TV Integração Uberaba", tipo: "Uberaba · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Integra%C3%A7%C3%A3o%20Uberaba%20ao%20vivo" },
+            { nome: "Rede InterTV", tipo: "InterTV Grande Minas · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20InterTV%20ao%20vivo" },
+            { nome: "InterTV dos Vales", tipo: "Governador Valadares / Coronel Fabriciano · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=InterTV%20dos%20Vales%20ao%20vivo" },
+            { nome: "EPTV Sul de Minas", tipo: "Varginha · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=EPTV%20Sul%20de%20Minas%20ao%20vivo" },
+            { nome: "Record Minas", tipo: "Belo Horizonte · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=Record%20Minas%20ao%20vivo" },
+            { nome: "TV Paranaíba", tipo: "Uberlândia · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Parana%C3%ADba%20ao%20vivo" },
+            { nome: "TV Leste", tipo: "Governador Valadares · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Leste%20ao%20vivo" },
+            { nome: "Rede Mais", tipo: "Varginha · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Mais%20ao%20vivo" },
+            { nome: "Band Minas", tipo: "Belo Horizonte · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=Band%20Minas%20ao%20vivo" }
+          ]
+        },
+        {
+          uf: "RJ", nome: "Rio de Janeiro",
+          canais: [
+            { nome: "TV Globo Rio de Janeiro", tipo: "Rio de Janeiro · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Globo%20Rio%20de%20Janeiro%20ao%20vivo" },
+            { nome: "Rede InterTV", tipo: "InterTV Alto Litoral · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20InterTV%20ao%20vivo" },
+            { nome: "InterTV Serra+Mar", tipo: "Nova Friburgo · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=InterTV%20Serra%2BMar%20ao%20vivo" },
+            { nome: "Rede InterTV   Grupo Folha de Comunicação", tipo: "InterTV Planície · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20InterTV%20%20%20Grupo%20Folha%20de%20Comunica%C3%A7%C3%A3o%20ao%20vivo" },
+            { nome: "TV Rio Sul", tipo: "Resende · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Rio%20Sul%20ao%20vivo" },
+            { nome: "Record Rio", tipo: "Rio de Janeiro · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=Record%20Rio%20ao%20vivo" },
+            { nome: "Record Interior RJ", tipo: "Campos dos Goytacazes · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=Record%20Interior%20RJ%20ao%20vivo" },
+            { nome: "Band Rio", tipo: "Rio de Janeiro · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=Band%20Rio%20ao%20vivo" },
+            { nome: "Band Rio Interior", tipo: "Barra Mansa · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=Band%20Rio%20Interior%20ao%20vivo" }
+          ]
+        },
+        {
+          uf: "SP", nome: "São Paulo",
+          canais: [
+            { nome: "TV Globo São Paulo", tipo: "São Paulo · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Globo%20S%C3%A3o%20Paulo%20ao%20vivo" },
+            { nome: "EPTV Campinas", tipo: "Campinas · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=EPTV%20Campinas%20ao%20vivo" },
+            { nome: "EPTV Ribeirão", tipo: "Ribeirão Preto · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=EPTV%20Ribeir%C3%A3o%20ao%20vivo" },
+            { nome: "EPTV Central", tipo: "São Carlos · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=EPTV%20Central%20ao%20vivo" },
+            { nome: "TV TEM Sorocaba", tipo: "Sorocaba · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20TEM%20Sorocaba%20ao%20vivo" },
+            { nome: "TV TEM Bauru", tipo: "Bauru · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20TEM%20Bauru%20ao%20vivo" },
+            { nome: "TV TEM São José do Rio Preto", tipo: "São José do Rio Preto · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20TEM%20S%C3%A3o%20Jos%C3%A9%20do%20Rio%20Preto%20ao%20vivo" },
+            { nome: "TV TEM Itapetininga", tipo: "Itapetininga · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20TEM%20Itapetininga%20ao%20vivo" },
+            { nome: "Rede Vanguarda", tipo: "TV Vanguarda São José dos Campos · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=Rede%20Vanguarda%20ao%20vivo" },
+            { nome: "TV Vanguarda Taubaté", tipo: "Taubaté · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Vanguarda%20Taubat%C3%A9%20ao%20vivo" },
+            { nome: "TV Diário", tipo: "Mogi das Cruzes · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Di%C3%A1rio%20ao%20vivo" },
+            { nome: "TV Tribuna", tipo: "Santos · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Tribuna%20ao%20vivo" },
+            { nome: "Record São Paulo", tipo: "São Paulo · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=Record%20S%C3%A3o%20Paulo%20ao%20vivo" },
+            { nome: "Record Interior SP", tipo: "Franca / Ribeirão Preto · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=Record%20Interior%20SP%20ao%20vivo" },
+            { nome: "Record Paulista", tipo: "Bauru · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=Record%20Paulista%20ao%20vivo" },
+            { nome: "Band São Paulo", tipo: "São Paulo · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=Band%20S%C3%A3o%20Paulo%20ao%20vivo" },
+            { nome: "Band Paulista", tipo: "Presidente Prudente / São José do Rio Preto · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=Band%20Paulista%20ao%20vivo" },
+            { nome: "Band Campinas", tipo: "Campinas · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=Band%20Campinas%20ao%20vivo" },
+            { nome: "TV Clube", tipo: "Ribeirão Preto · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Clube%20ao%20vivo" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "sul",
+      nome: "Sul",
+      desc: "3 estados · 43 emissoras",
+      estados: [
+        {
+          uf: "PR", nome: "Paraná",
+          canais: [
+            { nome: "RPC Curitiba", tipo: "Curitiba · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=RPC%20Curitiba%20ao%20vivo" },
+            { nome: "RPC Londrina", tipo: "Londrina · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=RPC%20Londrina%20ao%20vivo" },
+            { nome: "RPC Maringá", tipo: "Maringá · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=RPC%20Maring%C3%A1%20ao%20vivo" },
+            { nome: "RPC Ponta Grossa", tipo: "Ponta Grossa · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=RPC%20Ponta%20Grossa%20ao%20vivo" },
+            { nome: "RPC Guarapuava", tipo: "Guarapuava · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=RPC%20Guarapuava%20ao%20vivo" },
+            { nome: "RPC Paranavaí", tipo: "Paranavaí · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=RPC%20Paranava%C3%AD%20ao%20vivo" },
+            { nome: "RPC Foz do Iguaçu", tipo: "Foz do Iguaçu · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=RPC%20Foz%20do%20Igua%C3%A7u%20ao%20vivo" },
+            { nome: "RPC Cascavel", tipo: "Cascavel · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=RPC%20Cascavel%20ao%20vivo" },
+            { nome: "RIC Record Curitiba", tipo: "Curitiba · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=RIC%20Record%20Curitiba%20ao%20vivo" },
+            { nome: "RIC Record Londrina", tipo: "Londrina / Cornélio Procópio · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=RIC%20Record%20Londrina%20ao%20vivo" },
+            { nome: "RIC Record Maringá", tipo: "Maringá · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=RIC%20Record%20Maring%C3%A1%20ao%20vivo" },
+            { nome: "RIC Record Oeste", tipo: "Cascavel / Toledo · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=RIC%20Record%20Oeste%20ao%20vivo" },
+            { nome: "Band Paraná", tipo: "Curitiba · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=Band%20Paran%C3%A1%20ao%20vivo" },
+            { nome: "TV Maringá", tipo: "Maringá · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Maring%C3%A1%20ao%20vivo" },
+            { nome: "TV Tarobá Cascavel", tipo: "Cascavel · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Tarob%C3%A1%20Cascavel%20ao%20vivo" },
+            { nome: "TV Tarobá Londrina", tipo: "Londrina · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Tarob%C3%A1%20Londrina%20ao%20vivo" }
+          ]
+        },
+        {
+          uf: "RS", nome: "Rio Grande do Sul",
+          canais: [
+            { nome: "RBS TV Porto Alegre", tipo: "Porto Alegre · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=RBS%20TV%20Porto%20Alegre%20ao%20vivo" },
+            { nome: "RBS TV Bagé", tipo: "Bagé · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=RBS%20TV%20Bag%C3%A9%20ao%20vivo" },
+            { nome: "RBS TV Caxias do Sul", tipo: "Caxias do Sul · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=RBS%20TV%20Caxias%20do%20Sul%20ao%20vivo" },
+            { nome: "RBS TV Cruz Alta", tipo: "Cruz Alta · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=RBS%20TV%20Cruz%20Alta%20ao%20vivo" },
+            { nome: "RBS TV Erechim", tipo: "Erechim · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=RBS%20TV%20Erechim%20ao%20vivo" },
+            { nome: "RBS TV Passo Fundo", tipo: "Passo Fundo · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=RBS%20TV%20Passo%20Fundo%20ao%20vivo" },
+            { nome: "RBS TV Pelotas", tipo: "Pelotas · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=RBS%20TV%20Pelotas%20ao%20vivo" },
+            { nome: "RBS TV Rio Grande", tipo: "Rio Grande · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=RBS%20TV%20Rio%20Grande%20ao%20vivo" },
+            { nome: "RBS TV dos Vales", tipo: "Santa Cruz do Sul · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=RBS%20TV%20dos%20Vales%20ao%20vivo" },
+            { nome: "RBS TV Santa Maria", tipo: "Santa Maria · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=RBS%20TV%20Santa%20Maria%20ao%20vivo" },
+            { nome: "RBS TV Santa Rosa", tipo: "Santa Rosa · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=RBS%20TV%20Santa%20Rosa%20ao%20vivo" },
+            { nome: "RBS TV Uruguaiana", tipo: "Uruguaiana · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=RBS%20TV%20Uruguaiana%20ao%20vivo" },
+            { nome: "Record Guaíba", tipo: "Porto Alegre · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=Record%20Gua%C3%ADba%20ao%20vivo" },
+            { nome: "Band RS", tipo: "Porto Alegre · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=Band%20RS%20ao%20vivo" }
+          ]
+        },
+        {
+          uf: "SC", nome: "Santa Catarina",
+          canais: [
+            { nome: "NSC Comunicação", tipo: "NSC TV Florianópolis · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=NSC%20Comunica%C3%A7%C3%A3o%20ao%20vivo" },
+            { nome: "NSC TV Blumenau", tipo: "Blumenau · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=NSC%20TV%20Blumenau%20ao%20vivo" },
+            { nome: "NSC TV Centro-Oeste", tipo: "Joaçaba · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=NSC%20TV%20Centro-Oeste%20ao%20vivo" },
+            { nome: "NSC TV Chapecó", tipo: "Chapecó · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=NSC%20TV%20Chapec%C3%B3%20ao%20vivo" },
+            { nome: "NSC TV Criciúma", tipo: "Criciúma · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=NSC%20TV%20Crici%C3%BAma%20ao%20vivo" },
+            { nome: "NSC TV Joinville", tipo: "Joinville · Plano A · Globo", status: "verificar", url: "https://www.youtube.com/results?search_query=NSC%20TV%20Joinville%20ao%20vivo" },
+            { nome: "NDTV Florianópolis", tipo: "Florianópolis · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=NDTV%20Florian%C3%B3polis%20ao%20vivo" },
+            { nome: "NDTV Blumenau", tipo: "Blumenau · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=NDTV%20Blumenau%20ao%20vivo" },
+            { nome: "NDTV Chapecó", tipo: "Chapecó · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=NDTV%20Chapec%C3%B3%20ao%20vivo" },
+            { nome: "NDTV Criciúma", tipo: "Criciúma / Xanxerê · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=NDTV%20Crici%C3%BAma%20ao%20vivo" },
+            { nome: "NDTV Itajaí", tipo: "Itajaí · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=NDTV%20Itaja%C3%AD%20ao%20vivo" },
+            { nome: "NDTV Joinville", tipo: "Joinville · Plano B · Record", status: "verificar", url: "https://www.youtube.com/results?search_query=NDTV%20Joinville%20ao%20vivo" },
+            { nome: "TV Barriga Verde", tipo: "Florianópolis · Band", status: "verificar", url: "https://www.youtube.com/results?search_query=TV%20Barriga%20Verde%20ao%20vivo" }
+          ]
+        }
+      ]
+    }
+    ,
+    {
+      id: "fora-do-brasil",
+      nome: "Fora do Brasil",
+      desc: "Canais pensados para quem mora fora",
       canais: [
-        { nome: "CazéTV", tipo: "Esporte", status: "verificar", url: "https://www.youtube.com/results?search_query=Caz%C3%A9TV+ao+vivo" },
-        { nome: "Band Sports", tipo: "Esporte", status: "verificar", url: "https://www.youtube.com/results?search_query=Band+Sports+ao+vivo" },
-        { nome: "ge / Globo Esporte", tipo: "Esporte", status: "verificar", url: "https://ge.globo.com/" },
-        { nome: "Jovem Pan Esportes", tipo: "Esporte", status: "verificar", url: "https://www.youtube.com/results?search_query=Jovem+Pan+Esportes+ao+vivo" }
+        { nome: "TV Brasil Internacional", tipo: "Pública", status: "oficial", url: "https://www.youtube.com/@tvbrasilinternacional" },
+        { nome: "Record Europa", tipo: "Record", status: "verificar", url: "https://www.youtube.com/results?search_query=Record+Europa+ao+vivo" },
+        { nome: "Record Japan", tipo: "Record", status: "verificar", url: "https://www.youtube.com/results?search_query=Record+Japan+ao+vivo" }
       ]
     },
     {
@@ -225,18 +640,7 @@ window.CATALOGO = {
       desc: "Só canais oficiais e domínio público",
       canais: [
         { nome: "YouTube Filmes (grátis com anúncio)", tipo: "Oficial", status: "oficial", url: "https://www.youtube.com/feed/storefront" },
-        { nome: "Clássicos / domínio público", tipo: "Oficial", status: "verificar", url: "https://www.youtube.com/results?search_query=filme+cl%C3%A1ssico+completo+dom%C3%ADnio+p%C3%BAblico" },
-        { nome: "Cinema brasileiro (Cinemateca)", tipo: "Oficial", status: "verificar", url: "https://www.youtube.com/results?search_query=cinema+brasileiro+completo+cinemateca" }
-      ]
-    },
-    {
-      id: "documentarios",
-      nome: "Documentários",
-      desc: "Canais oficiais e TVs públicas",
-      canais: [
-        { nome: "DW Brasil", tipo: "Documentário", status: "verificar", url: "https://www.youtube.com/results?search_query=DW+Brasil+document%C3%A1rio" },
-        { nome: "Canal Futura", tipo: "Educativo", status: "verificar", url: "https://www.youtube.com/results?search_query=Canal+Futura+ao+vivo" },
-        { nome: "TV Câmara — documentários", tipo: "Pública", status: "verificar", url: "https://www.camara.leg.br/tv/" }
+        { nome: "Clássicos / domínio público", tipo: "Oficial", status: "verificar", url: "https://www.youtube.com/results?search_query=filme+cl%C3%A1ssico+completo+dom%C3%ADnio+p%C3%BAblico" }
       ]
     },
     {
@@ -244,17 +648,7 @@ window.CATALOGO = {
       nome: "Infantil",
       desc: "Canais oficiais para crianças",
       canais: [
-        { nome: "TV Rá Tim Bum", tipo: "Infantil", status: "verificar", url: "https://www.youtube.com/results?search_query=TV+R%C3%A1+Tim+Bum+ao+vivo" },
-        { nome: "Canal Futura — infantil", tipo: "Infantil", status: "verificar", url: "https://www.youtube.com/results?search_query=Canal+Futura+infantil" }
-      ]
-    },
-    {
-      id: "musica",
-      nome: "Música",
-      desc: "Shows e canais oficiais",
-      canais: [
-        { nome: "Music Box Brazil", tipo: "Música", status: "verificar", url: "https://www.youtube.com/results?search_query=Music+Box+Brazil+ao+vivo" },
-        { nome: "SESC TV — música", tipo: "Música", status: "verificar", url: "https://www.youtube.com/results?search_query=SESC+TV+m%C3%BAsica" }
+        { nome: "TV Rá Tim Bum", tipo: "Infantil", status: "verificar", url: "https://www.youtube.com/results?search_query=TV+R%C3%A1+Tim+Bum" }
       ]
     },
     {
@@ -324,6 +718,24 @@ window.CATALOGO = {
     document.title = dados.titulo || "TV4K Play";
   }
 
+  function blocoCanal(c, i) {
+    var a = document.createElement("a");
+    a.className = "canal";
+    a.href = c.url;
+    a.target = "_self";
+
+    a.appendChild(el("span", "num", String(i + 1)));
+    var bloco = el("span", null, "");
+    bloco.appendChild(el("div", "nome", c.nome));
+    bloco.appendChild(el("div", "tipo", c.tipo || ""));
+    a.appendChild(bloco);
+
+    var selo = el("span", "selo" + (c.status === "oficial" ? " ok" : ""),
+      c.status === "oficial" ? "oficial" : "a conferir");
+    a.appendChild(selo);
+    return a;
+  }
+
   function telaRegiao(id) {
     var r = acharRegiao(id);
     tela.innerHTML = "";
@@ -340,26 +752,20 @@ window.CATALOGO = {
     tela.appendChild(el("h1", "titulo", r.nome));
     tela.appendChild(el("p", "sub", r.desc || ""));
 
-    var lista = el("div", "lista");
-    r.canais.forEach(function (c, i) {
-      var a = document.createElement("a");
-      a.className = "canal";
-      a.href = c.url;
-      a.target = "_self";
+    if (r.estados) {
+      r.estados.forEach(function (st) {
+        var cab = el("h2", "uf", (st.uf ? st.uf + " · " : "") + (st.nome || ""));
+        tela.appendChild(cab);
+        var lista = el("div", "lista");
+        st.canais.forEach(function (c, i) { lista.appendChild(blocoCanal(c, i)); });
+        tela.appendChild(lista);
+      });
+    } else {
+      var lista = el("div", "lista");
+      (r.canais || []).forEach(function (c, i) { lista.appendChild(blocoCanal(c, i)); });
+      tela.appendChild(lista);
+    }
 
-      a.appendChild(el("span", "num", String(i + 1)));
-      var bloco = el("span", null, "");
-      bloco.appendChild(el("div", "nome", c.nome));
-      bloco.appendChild(el("div", "tipo", c.tipo || ""));
-      a.appendChild(bloco);
-
-      var selo = el("span", "selo" + (c.status === "oficial" ? " ok" : ""),
-        c.status === "oficial" ? "oficial" : "a conferir");
-      a.appendChild(selo);
-
-      lista.appendChild(a);
-    });
-    tela.appendChild(lista);
     document.title = r.nome + " · " + (dados.titulo || "TV4K Play");
   }
 
